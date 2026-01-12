@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行銷公司記帳系統</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 行銷公司記帳系統</h1>
+            <nav>
+                <button class="nav-btn active" data-page="dashboard">儀表板</button>
+                <button class="nav-btn" data-page="clients">客戶管理</button>
+                <button class="nav-btn" data-page="costs">成本管理</button>
+                <button class="nav-btn" data-page="reports">報表分析</button>
+                <button class="nav-btn" data-page="settings">設定</button>
+            </nav>
+        </header>
+
+        <!-- 儀表板頁面 -->
+        <div id="dashboard" class="page active">
+            <h2>總覽儀表板</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>本月收入</h3>
+                    <p class="stat-value" id="monthly-income">$0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>本月支出</h3>
+                    <p class="stat-value" id="monthly-expense">$0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>本月淨利</h3>
+                    <p class="stat-value" id="monthly-profit">$0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>進行中專案</h3>
+                    <p class="stat-value" id="active-projects">0</p>
+                </div>
+            </div>
+            <div class="recent-section">
+                <h3>最近交易</h3>
+                <div id="recent-transactions"></div>
+            </div>
+        </div>
+
+        <!-- 客戶管理頁面 -->
+        <div id="clients" class="page">
+            <div class="page-header">
+                <h2>客戶與專案管理</h2>
+                <button class="btn btn-primary" id="new-client-btn">+ 新增客戶/專案</button>
+            </div>
+            <div class="filter-section">
+                <input type="text" id="client-search" placeholder="搜尋客戶名稱...">
+                <select id="project-type-filter">
+                    <option value="">全部方案類型</option>
+                    <option value="社群代操">社群代操</option>
+                    <option value="短影音拍攝">短影音拍攝</option>
+                    <option value="剪輯後製">剪輯後製</option>
+                    <option value="廣告代操">廣告代操</option>
+                </select>
+            </div>
+            <div id="clients-list"></div>
+        </div>
+
+        <!-- 成本管理頁面 -->
+        <div id="costs" class="page">
+            <div class="page-header">
+                <h2>成本與支出管理</h2>
+                <button class="btn btn-primary" id="new-cost-btn">+ 新增支出</button>
+            </div>
+            <div class="cost-categories">
+                <div class="cost-section">
+                    <h3>固定成本</h3>
+                    <div id="fixed-costs-list"></div>
+                </div>
+                <div class="cost-section">
+                    <h3>例外成本</h3>
+                    <div id="exception-costs-list"></div>
+                </div>
+                <div class="cost-section">
+                    <h3>薪資</h3>
+                    <div id="salary-costs-list"></div>
+                </div>
+                <div class="cost-section">
+                    <h3>勞健保</h3>
+                    <div id="insurance-costs-list"></div>
+                </div>
+                <div class="cost-section">
+                    <h3>軟體訂閱</h3>
+                    <div id="subscription-costs-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 報表分析頁面 -->
+        <div id="reports" class="page">
+            <h2>報表分析</h2>
+            <div class="report-filters">
+                <label>開始日期：<input type="date" id="report-start-date"></label>
+                <label>結束日期：<input type="date" id="report-end-date"></label>
+                <button class="btn btn-primary" id="generate-report-btn">產生報表</button>
+            </div>
+            <div id="report-content"></div>
+        </div>
+
+        <!-- 設定頁面 -->
+        <div id="settings" class="page">
+            <h2>系統設定與數據管理</h2>
+            <div class="settings-section">
+                <h3>數據備份與還原</h3>
+                <div class="settings-card">
+                    <p>定期備份數據可以防止數據遺失，也可以與團隊成員同步數據。</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" id="export-data-btn">📥 匯出數據</button>
+                        <button class="btn btn-primary" id="import-data-btn">📤 匯入數據</button>
+                    </div>
+                    <div id="import-area" style="margin-top: 20px; display: none;">
+                        <textarea id="import-textarea" placeholder="請貼上匯出的數據..." rows="10" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-family: monospace;"></textarea>
+                        <div style="margin-top: 10px;">
+                            <button class="btn btn-primary" id="confirm-import-btn">確認匯入</button>
+                            <button class="btn btn-secondary" id="cancel-import-btn">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>使用說明</h3>
+                <div class="settings-card">
+                    <h4>多人協作方式：</h4>
+                    <ol style="line-height: 2; margin-left: 20px;">
+                        <li>將此系統部署到 GitHub Pages 或其他免費網頁託管服務</li>
+                        <li>團隊成員定期匯出數據並分享給其他人</li>
+                        <li>需要同步時，匯入最新的數據檔案</li>
+                        <li>建議每天結束時匯出數據備份</li>
+                    </ol>
+                    <h4 style="margin-top: 20px;">重要提醒：</h4>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li>匯入數據會覆蓋現有數據，請先匯出備份</li>
+                        <li>建議使用統一的數據來源，避免衝突</li>
+                        <li>可以指定一位成員負責數據同步管理</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/編輯客戶模態框 -->
+    <div id="client-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">新增客戶/專案</h2>
+            <form id="client-form">
+                <div class="form-group">
+                    <label>客戶名稱 <span class="required">*</span></label>
+                    <input type="text" id="client-name" required>
+                </div>
+                <div class="form-group">
+                    <label>方案類型 <span class="required">*</span></label>
+                    <select id="service-type" required>
+                        <option value="">請選擇</option>
+                        <option value="社群代操">社群代操</option>
+                        <option value="短影音拍攝">短影音拍攝</option>
+                        <option value="剪輯後製">剪輯後製</option>
+                        <option value="廣告代操">廣告代操</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>項目類型 <span class="required">*</span></label>
+                    <select id="project-type" required>
+                        <option value="">請選擇</option>
+                        <option value="經濟方案">經濟方案</option>
+                        <option value="企劃方案">企劃方案</option>
+                        <option value="量戰方案">量戰方案</option>
+                        <option value="單月影片數量">單月影片數量</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>期程類型 <span class="required">*</span></label>
+                    <select id="period-type" required>
+                        <option value="">請選擇</option>
+                        <option value="單月">單月</option>
+                        <option value="單季">單季</option>
+                        <option value="半年合約">半年合約</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>合約開始日期 <span class="required">*</span></label>
+                    <input type="date" id="contract-start" required>
+                </div>
+                <div class="form-group">
+                    <label>合約結束日期 <span class="required">*</span></label>
+                    <input type="date" id="contract-end" required>
+                </div>
+                <div class="form-group">
+                    <label>總金額 <span class="required">*</span></label>
+                    <input type="number" id="total-amount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>稅額（自動計算：總金額的5%）</label>
+                    <input type="number" id="tax-amount" readonly>
+                </div>
+                <div class="form-group">
+                    <label>廣告預算</label>
+                    <input type="number" id="ad-budget" min="0" step="0.01" value="0">
+                </div>
+                <div class="form-group">
+                    <label>實收額（自動計算：總金額-稅額-廣告預算）</label>
+                    <input type="number" id="actual-received" readonly>
+                </div>
+                <div class="form-group">
+                    <label>收款日期 <span class="required">*</span></label>
+                    <input type="date" id="payment-date" required>
+                </div>
+                <div class="form-group">
+                    <label>統編</label>
+                    <input type="text" id="tax-id" pattern="[0-9]{8}">
+                </div>
+                <div class="form-group">
+                    <label>交易方式 <span class="required">*</span></label>
+                    <select id="payment-method" required>
+                        <option value="">請選擇</option>
+                        <option value="現金">現金</option>
+                        <option value="轉帳">轉帳</option>
+                        <option value="支票">支票</option>
+                        <option value="信用卡">信用卡</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>發票方式 <span class="required">*</span></label>
+                    <select id="invoice-type" required>
+                        <option value="">請選擇</option>
+                        <option value="二聯式">二聯式</option>
+                        <option value="三聯式">三聯式</option>
+                        <option value="免用統一發票">免用統一發票</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>專案收入歸屬（業務人員） <span class="required">*</span></label>
+                    <input type="text" id="sales-person" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">儲存</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-client-btn">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 新增/編輯成本模態框 -->
+    <div id="cost-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="cost-modal-title">新增支出</h2>
+            <form id="cost-form">
+                <div class="form-group">
+                    <label>支出類別 <span class="required">*</span></label>
+                    <select id="cost-category" required>
+                        <option value="">請選擇</option>
+                        <option value="fixed">固定成本</option>
+                        <option value="exception">例外成本</option>
+                        <option value="salary">薪資</option>
+                        <option value="insurance">勞健保</option>
+                        <option value="subscription">軟體訂閱</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>項目名稱 <span class="required">*</span></label>
+                    <input type="text" id="cost-name" required>
+                </div>
+                <div class="form-group">
+                    <label>金額 <span class="required">*</span></label>
+                    <input type="number" id="cost-amount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>日期 <span class="required">*</span></label>
+                    <input type="date" id="cost-date" required>
+                </div>
+                <div class="form-group">
+                    <label>備註</label>
+                    <textarea id="cost-notes" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>填寫人員 <span class="required">*</span></label>
+                    <input type="text" id="cost-creator" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">儲存</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-cost-btn">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
